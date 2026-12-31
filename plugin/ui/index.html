@@ -25,6 +25,110 @@ canvas{image-rendering:auto}::selection{background:var(--teal);color:#001b19}
 .shaper-line .shaper-inline .control-label,.shaper-line .shaper-inline .value-readout{display:none}.shaper-line .shaper-inline{height:28px;justify-self:center}.compact-pitch{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}.compact-pitch .control-label{font-size:8px}.env-field .value-readout{font-size:9px}.preset-menu-anchor button{touch-action:manipulation}
 .depth-value{background:transparent;border:1px solid transparent;border-radius:3px;padding:0 1px;line-height:14px;height:15px;width:100%;font-size:8px;letter-spacing:-.35px;display:block;overflow:visible}.depth-value:hover{border-color:#53616b;color:#e0dcff}.depth-value .value-edit{font-size:9px;width:100%;min-width:0;padding:0;border-color:var(--violet)}
 
+
+/* ── Readability and hit-target overrides (design size 1200 × 760). Drafted by ChatGPT, Dec 2026. ── */
+:root{--dim:#aab8c3;--secondary-text:#aab8c3;--inactive-track:#788994}
+.control-label,.carrier-alt.pluck .control-label,.mod-params .control-label,.fm-box .control-label,.fm-box .mini-fm .control-label,#glide-holder .control-label,.filter-row .control-label,.secondary-row .control-label,.env-pitch .control-label,.ctrl.micro .control-label,.ctrl.large .control-label,.compact-pitch .control-label{font-size:11px;line-height:13px;letter-spacing:-.2px}
+.brand-chip,.menu-eyebrow,.micro-heading,.head-meta,.carrier-wave-labels,.inner-title,.tiny-label,.toggle-text,.shaper-line label,.chart-toptag,.chart-bottomtag,.mode-on-head>span,.filter-axis,.env-field label,.lfo-mid .mode-label,.phase-box,.depth-label,.bottom-status{font-size:10px}
+.head-meta,.bottom-status,.filter-axis,.brand-chip,.depth-label,.status-quiet,.chart-toptag,.chart-bottomtag{color:var(--secondary-text)}
+.head-meta{letter-spacing:.6px}
+.dial .arc-track{stroke:var(--inactive-track)}
+.depth-track:before{background:var(--inactive-track)}
+.voice-btn,.choice-button,.os-choices .choice-button,.modulator-box .choice-button,.sync-foot .choice-button,.lfo-mode .choice-button,.lfo-polarity .choice-button{font-size:11px;letter-spacing:0;padding-inline:2px}
+.value-readout,.carrier-alt.pluck .value-readout,#glide-holder .value-readout,.shaper-line .value-readout,.secondary-row .value-readout,.env-field .value-readout,.ctrl.micro .value-readout,.ctrl.large .value-readout,.lfo-mid .lfo-rate .ctrl .value-readout{font-size:12px;font-variant-numeric:tabular-nums;line-height:26px;height:28px;min-height:28px;padding:0}
+.value-readout{display:flex;align-items:center;justify-content:center;width:100%}
+.value-edit,.depth-value .value-edit{display:block;width:100%;min-width:0;height:26px;font-size:12px;font-variant-numeric:tabular-nums;padding:0 1px}
+.meter-db,.small-number,.mini-select,.lfo-mode .mini-select{font-size:11px;font-variant-numeric:tabular-nums}
+#panel :focus-visible{outline:2px solid #6affeb;outline-offset:-2px}
+.header-top{gap:8px;padding-inline:8px}
+.brand{min-width:0;gap:5px}
+.brand-chip{margin-left:6px}
+.voice-buttons{gap:3px}
+.voice-btn{height:28px;padding-inline:1px}
+.header-bottom{padding-inline:8px;gap:6px}
+.header-right{gap:4px}
+.header-rule{margin-inline:2px;flex:none}
+.preset-name{width:190px}
+#preset-text{min-width:0;overflow-wrap:anywhere}
+.mini-btn.arrow,.screen-btn{width:32px;height:32px;flex:none}
+.screen-btn[hidden]{display:none}
+.header .small-number{width:56px}
+.os-choices .choice-button{padding-inline:7px}
+#scope{width:155px}
+.main-grid{grid-template-columns:376px 200px 300px 276px}
+.module-head{padding-inline:8px}
+#carrier-tabs .segmented{width:186px}
+.carrier-content{margin-inline:6px;padding:3px 4px}
+.carrier-alt .ctrl.large .dial{width:60px;height:60px}
+.carrier-alt.pluck .control-label{letter-spacing:-.4px}
+.carrier-alt.pluck .value-readout{font-family:var(--font)}
+.osc-middle{grid-template-columns:148px minmax(0,1fr);gap:6px;padding:6px 6px 4px}
+.modulator-box{padding:5px 5px 3px}
+.mod-params{gap:3px;margin-top:4px}
+.inner-title{margin-bottom:4px}
+.modulator-box .segmented{height:24px}
+.compact-pitch{gap:5px;padding-top:5px}
+.fm-box{padding-inline:1px}
+.fm-box .ctrl,.fm-box .ctrl.mini-fm{width:33.333%}
+.fm-box .control-label{letter-spacing:-.4px}
+.fm-box .dial{width:55px;height:55px}
+.fm-box .mini-fm .dial{margin-top:8px}
+.osc-footer{height:50px;margin-inline:6px;gap:2px}
+.sync-foot{gap:2px}
+.sync-foot .segmented{height:30px;width:112px}
+.toggle-wrap{gap:2px}
+.toggle{width:36px;height:22px;flex:none}
+.toggle:after{width:16px;height:16px;top:2px;left:2px}
+.toggle.active:after{transform:translateX(14px)}
+#glide-holder .ctrl{column-gap:2px}
+#glide-holder .value-readout{font-family:var(--font)}
+#glide-holder .control-label{line-height:13px}
+.shaper-chart{height:108px;margin-inline:6px}
+.shaper-controls{margin:4px 6px}
+.shaper-line{height:38px;grid-template-columns:75px minmax(36px,1fr) 71px;gap:1px}
+.shaper-line .dial{width:36px;height:36px}
+.shaper-line .shaper-inline{height:36px}
+.shaper-line .value-readout{width:71px}
+.mode-on-head{gap:4px}
+.mode-on-head .segmented{width:132px;height:24px}
+.filter-chart{height:124px;margin-inline:6px}
+.filter-row{margin-inline:5px}
+.primary-row{height:94px}
+.secondary-row{height:84px}
+.secondary-row .value-readout{font-family:var(--font)}
+.env-fields{height:55px;gap:2px;padding:5px 3px}
+.env-field{gap:3px}
+.env-field label{line-height:13px}
+.env-field .value-readout{font-family:var(--font);width:100%}
+.env-pitch{padding-top:3px}
+.env-pitch .dial{width:48px;height:48px}
+.lfo-columns{height:237px}
+.lfo-column{padding:4px 6px}
+.lfo-top{height:40px;align-items:center}
+.lfo-title{padding-top:0;width:40px}
+.shape-button{height:30px}
+.lfo-preview{height:34px;width:124px}
+.lfo-mid{height:38px;padding-bottom:3px;gap:5px}
+.lfo-mode .segmented{width:98px;height:26px}
+.lfo-mode .mini-select{height:28px}
+.lfo-polarity .segmented{width:134px;height:26px}
+.phase-box .small-number{width:47px;height:28px}
+.lfo-mid .lfo-rate .ctrl .value-readout{width:76px}
+.depth-label{height:17px;padding-top:3px}
+.depth-grid{height:134px}
+.depth-cell{gap:7px}
+.depth-name{display:block;align-content:end;height:30px;min-height:30px;font-size:10px;line-height:11px;letter-spacing:-.2px;overflow:visible;overflow-wrap:anywhere}
+.depth-track{width:32px;height:58px;flex:none}
+.depth-thumb{width:12px;height:12px;left:10px;transform:translateY(3px)}
+.depth-value{font:11px/26px var(--font);font-variant-numeric:tabular-nums;height:28px;letter-spacing:-.1px;padding:0}
+.depth-value .value-edit{font:inherit;height:26px}
+.bottom-status{height:23px;letter-spacing:.2px}
+/* Corrections after rendering ChatGPT's block at 1200 × 760 (Claude): */
+.depth-name{overflow-wrap:normal;word-break:keep-all;width:122%;margin-left:-11%;transform:scaleX(.84);transform-origin:50% 100%;letter-spacing:-.3px;text-align:center}   /* no mid-word breaks: condensed instead */
+.mod-params .value-readout{height:20px;min-height:20px;line-height:20px}
+.modulator-box .inner-title{margin-bottom:2px}
+.carrier-content{padding:2px 4px}
+.os-choices{height:23px}
 </style>
 </head>
 <body>
@@ -218,7 +322,7 @@ add('vel_fm',0,100,0,'%',0);add('vel_cut',0,100,0,'%',0);add('key_cut',0,100,0,'
 const LFO_SHAPES=['SINE','TRI','SQR','SAW UP','SAW DN','PINK','RND','WOGGLE'];
 const LFO_DIVS=['32 bar','16 bar','8 bar','4 bar','2 bar','1 bar','1/2','1/4','1/8','1/16','1/32'];
 const DEPTHS=[
-  ['MOD>CAR','fm'],['CAR>MOD','xmod'],['TIMBRE','timbre'],['MORPH','morph'],['FOLD','fold'],['FDBK','fold_fb'],
+  ['MOD > CAR','fm'],['CAR > MOD','xmod'],['TIMBRE','timbre'],['MORPH','morph'],['FOLD','fold'],['FDBK','fold_fb'],
   ['CUTOFF','cutoff'],['PITCH','pitch'],['MOD PITCH','mod_pitch'],['P.ENV','pitch_env'],['DECAY','strike_dec'],
   ['RATE','rate_mod'],['STRETCH','ks_stretch'],['POSITION','ks_pos']
 ];
