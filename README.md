@@ -69,7 +69,8 @@ The whole voice is in, each piece with its test and its parity entry:
   and audio pumped from a thread, and prints what the host holds once a
   second: the way to check the bridge without a DAW.
 
-presets from the plugin and the inertial modulator (rest of step 5).
+Not yet: the Euclidean generator (step 6), saving presets from the plugin
+and the inertial modulator (rest of step 5).
 
 ### Things decided while porting (each one is in the code's comments)
 
