@@ -54,7 +54,7 @@ canvas{image-rendering:auto}::selection{background:var(--teal);color:#001b19}
 .screen-btn[hidden]{display:none}
 .header .small-number{width:56px}
 .os-choices .choice-button{padding-inline:7px}
-#scope{width:155px}
+#scope{width:118px}
 .main-grid{grid-template-columns:376px 200px 300px 276px}
 .module-head{padding-inline:8px}
 #carrier-tabs .segmented{width:186px}
@@ -308,7 +308,7 @@ add('mod_octave',-2,4,-1,'',2);add('mod_root',0,127,28,'',0,'int');
 add('fm_index',0,15,0,'',2);add('xmod',0,1,0,'',2);add('timbre',0,5,0,'',2);add('morph',0,3,0,'',2);
 ch('sync_mode',['OFF','HARD','SOFT'],'OFF');bo('ring');add('glide',0,200,0,'ms',1);
 add('bend_range',0,24,2,'st',0);add('master',0,100,80,'%',0);
-ch('oversample',['1x','2x','4x'],'4x');ch('carrier',['MORPH','SSAW','PLUCK'],'MORPH');bo('retrig');
+ch('oversample',['1x','2x','4x','8x','16x'],'4x');ch('carrier',['MORPH','SSAW','PLUCK'],'MORPH');bo('retrig');
 add('ss_detune',0,1,.3,'',2);add('ss_mix',0,1,.5,'',2);
 for(const [id,d] of Object.entries({ks_bright:50,ks_decay:75,ks_excite:50,ks_stretch:0,ks_pos:25,ks_dust:0}))add(id,0,100,d,'%',0);
 add('pre',0,100,0,'%',0);add('fold',0,5,0,'',2);add('fold_symm',-100,100,0,'',0);add('fold_fb',0,30,0,'%',0);add('fold_fb_ms',.01,10,2.9,'ms',2);

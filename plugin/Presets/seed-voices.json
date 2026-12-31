@@ -876,5 +876,19 @@
    "reverbGravity": 0.3,
    "glideMs": 0
   }
+ },
+ "trims": {
+  "PILONI": 1.3,
+  "BELL": 2.6,
+  "WIND": 1.6,
+  "VOCAL": -1.9,
+  "BRASS": -0.2,
+  "ACID": 1.1,
+  "DRONE": 4.5,
+  "PLUCK": 0.4,
+  "WOOD": 3.5,
+  "ZAP": 1.8,
+  "SPIRAL": 4.8,
+  "SSAW": 1.9
  }
 }

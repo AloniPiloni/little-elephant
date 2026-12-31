@@ -20,7 +20,8 @@ inline constexpr const char* kRing        = "ring";
 inline constexpr const char* kGlide       = "glide";         // ms
 inline constexpr const char* kBendRange   = "bend_range";    // semitones
 inline constexpr const char* kMaster      = "master";        // 0..100 %, like the Elephant's OUT
-inline constexpr const char* kOversample  = "oversample";    // 1x / 2x / 4x
+inline constexpr const char* kOversample  = "oversample";    // 1x / 2x / 4x / 8x / 16x
+inline constexpr const char* kVoiceTrim   = "voice_trim";    // dB, set by the SEED voice buttons
 // ── step 4 ──
 inline constexpr const char* kCarrier     = "carrier";       // MORPH / SSAW / PLUCK
 inline constexpr const char* kRetrig      = "retrig";
@@ -100,7 +101,7 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout layout() {
   f(kGlide, "Glide", 0.0f, 200.0f, 1.0f, 0.0f, "ms");
   f(kBendRange, "Bend Range", 0.0f, 24.0f, 1.0f, 2.0f, "st");
   f(kMaster, "Out", 0.0f, 100.0f, 1.0f, 80.0f, "%");
-  c(kOversample, "Oversampling", {"1x", "2x", "4x"}, 2);
+  c(kOversample, "Oversampling", {"1x", "2x", "4x", "8x", "16x"}, 2);
   // step 4
   c(kCarrier, "Carrier", {"MORPH", "SSAW", "PLUCK"}, 0);
   b(kRetrig, "Retrig", false);
@@ -150,6 +151,8 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout layout() {
     for (int d = 0; d < 14; ++d)
       f(kLfoDepth[i][d], (pre + "> " + depthNames[d]).toRawUTF8(), 0.0f, depthMax[d], d >= 6 && d <= 7 ? 0.01f : 0.1f, 0.0f);
   }
+  // added Dec 2026 (new IDs go at the end)
+  f(kVoiceTrim, "Voice Trim", -12.0f, 12.0f, 0.1f, 0.0f, "dB");
   return l;
 }
 

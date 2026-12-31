@@ -18,7 +18,7 @@ bool LittleElephantProcessor::isBusesLayoutSupported(const BusesLayout& layouts)
 
 void LittleElephantProcessor::applyOversamplingChoice() {
   const int choice = static_cast<int>(p(kOversample)->load());
-  const int os = choice == 0 ? 1 : (choice == 1 ? 2 : 4);
+  const int os = 1 << juce::jlimit(0, 4, choice);   // 1x 2x 4x 8x 16x
   if (os != currentOs_) {
     currentOs_ = os;
     const auto seed = static_cast<uint32_t>(std::chrono::steady_clock::now().time_since_epoch().count());
@@ -62,6 +62,7 @@ le::VoiceParams LittleElephantProcessor::readParams(double bpm) {
   v.pitchEnvSemis = p(kPitchEnvAmt)->load(); v.pitchEnvDecMs = p(kPitchEnvDec)->load();
   v.velFm = p(kVelFm)->load() * 0.01; v.velCut = p(kVelCut)->load() * 0.01; v.keyCut = p(kKeyCut)->load() * 0.01;
   v.master = p(kMaster)->load() * 0.01;
+  v.trimDb = p(kVoiceTrim)->load();
   v.lfoPhaseOffset = p(kLfoPhase)->load() / 360.0;
   for (int i = 0; i < 2; ++i) {
     le::LfoSettings& s = i == 0 ? v.lfo1 : v.lfo2;

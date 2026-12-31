@@ -30,7 +30,10 @@ inline double foldTriangle(double v) {
 }
 
 inline double timbreFold(double x, double amount) {
-  if (amount < 0.01) return x;
+  if (amount <= 0.0) return x;
+  // Below 1 % the folder fades in, so sweeping TIMBRE up from zero has no step
+  // (the folded signal at 1 % already differs from the dry one by its gain and soft clip).
+  if (amount < 0.01) return x + (amount * 100.0) * (softClip(foldTriangle(x * 1.015), 0.96) - x);
   return softClip(foldTriangle(x * (1.0 + amount * 1.5)), 0.96);
 }
 

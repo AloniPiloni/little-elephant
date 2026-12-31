@@ -29,7 +29,7 @@ public:
   // two engines can be compared on identical input.
   void setPhases(const std::array<double, 7>& ph) { ph_ = ph; }
 
-  // instHz: |instantaneous frequency| after FM. Returns the trimmed stack.
+  // instHz: instantaneous frequency after FM (the caller decides whether it may be negative). Returns the trimmed stack.
   inline double process(double instHz, double detune, double mix) {
     const double x = clamp(detune, 0.0, 1.0);
     const double dc = ((((((((((10028.7312891634 * x - 50818.8652045924) * x + 111363.4808729368) * x
@@ -47,7 +47,7 @@ public:
       sum += sawShape(p, std::max(std::fabs(df), 1e-9)) * (j == 3 ? cA : sA);
     }
     // High-pass tracking the fundamental
-    const double fc = clamp(instHz, 20.0, sr_ * 0.45);
+    const double fc = clamp(std::fabs(instHz), 20.0, sr_ * 0.45);
     if (std::fabs(fc - hpF_) > hpF_ * 0.01) {
       hpF_ = fc;
       const double w = kTwoPi * fc * invSr_, cs = std::cos(w), al = std::sin(w) / (2.0 * 0.7071), a0 = 1.0 + al;

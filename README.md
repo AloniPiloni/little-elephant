@@ -69,7 +69,6 @@ The whole voice is in, each piece with its test and its parity entry:
   and audio pumped from a thread, and prints what the host holds once a
   second: the way to check the bridge without a DAW.
 
-Not yet: the Euclidean generator (step 6), per-voice level trims, saving
 presets from the plugin and the inertial modulator (rest of step 5).
 
 ### Things decided while porting (each one is in the code's comments)
@@ -86,6 +85,34 @@ presets from the plugin and the inertial modulator (rest of step 5).
   its passband-gain hack: 4 dB). Hardware is reported to drop less; the
   feedforward gain is the one constant to revisit if an A/B against a real
   unit says so.
+
+## Quality batch (December 2026)
+
+Changes made after two outside reviews of the engine; each one has a test in
+`tests/test_regressions.cpp`.
+
+- **8x and 16x oversampling.** Two more half-band stages in front of the
+  decimator. The factor steps down by itself above 768 kHz inside (16x at
+  44.1/48 kHz, 8x at 88.2/96, 4x at 176.4/192). `tools/quality/voices_os.py`
+  renders the twelve voices at 4x, 8x and 16x and reports how far each is from
+  the 16x render, in fine detail and in third-octave band level.
+- **Level is applied before the decimator**, ramped across the oversampled
+  steps, so the envelope and the sound are delayed together.
+- **Retrigger over a sounding note**: the oscillator's phase reset, the string's
+  pluck and the filter and pitch envelopes wait for the end of the 2 ms fade.
+- **Switches under a held note** (carrier, ring, filter mode): a 1.5 ms dip to
+  silence, the switch there, 1.5 ms back.
+- **DRIVE and OUT are smoothed** (5 ms).
+- **TIMBRE fades in** over its first 1 % instead of switching on.
+- **DUST** has the same density and loudness at every oversampling setting
+  (it was 12 dB quieter at 4x than at 1x).
+- **Per-voice level trims** (`voice_trim`, set by the SEED voice buttons from
+  `seed-voices.json` "trims") bring each voice to the Electron's loudness.
+- ADSR release during the attack, SUSTAIN 0 %, and the filter's substep limit
+  at 1x/2x were fixed just before this batch.
+
+Open, waiting for a listening decision: through-zero supersaw
+(`-DLE_SSAW_SIGNED`), and the fundamental's dip between saw and square on MORPH.
 
 ## Build on the Mac Studio
 

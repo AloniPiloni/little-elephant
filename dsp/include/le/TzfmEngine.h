@@ -13,7 +13,7 @@ class TzfmEngine {
 public:
   void prepare(double hostRate, int oversampling, uint32_t seed = 1) {
     hostRate_ = hostRate;
-    os_ = (oversampling == 4) ? 4 : (oversampling == 2 ? 2 : 1);
+    os_ = Decimator::validFactor(oversampling);
     osc_.prepare(hostRate * os_, seed);
     decCar_.prepare(os_);
     decMod_.prepare(os_);
@@ -25,7 +25,7 @@ public:
 
   // Host-rate block. modOut may be null.
   void process(float* out, float* modOut, int n) {
-    float c[4], m[4];
+    float c[Decimator::kMaxFactor], m[Decimator::kMaxFactor];
     for (int i = 0; i < n; ++i) {
       for (int k = 0; k < os_; ++k) c[k] = osc_.process(&m[k]);
       out[i] = decCar_.process(c);

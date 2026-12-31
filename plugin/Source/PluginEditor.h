@@ -184,6 +184,9 @@ private:
     const auto voice = seed_.getProperty("voices", {}).getProperty(juce::Identifier(name), {});
     if (name == "PILONI" || voice.getDynamicObject() == nullptr) le::preset::apply(proc_.apvts, def, false);
     else le::preset::apply(proc_.apvts, voice, false);
+    // Each voice carries a level trim that brings it to the Electron's loudness (seed-voices.json "trims").
+    le::preset::setParam(proc_.apvts, le::param::kVoiceTrim,
+                         static_cast<float>(static_cast<double>(seed_.getProperty("trims", {}).getProperty(juce::Identifier(name), 0.0))));
     announce(name + juce::String::fromUTF8(" \xc2\xb7 Voice"), name);
   }
   void applyFactory(const juce::String& name) {
@@ -191,6 +194,7 @@ private:
       for (auto& e : *arr)
         if (e.getProperty("_name", "").toString() == name) {
           le::preset::apply(proc_.apvts, e, true);
+          le::preset::setParam(proc_.apvts, le::param::kVoiceTrim, 0.0f);
           announce(name + juce::String::fromUTF8(" \xc2\xb7 Factory"), {});
           return;
         }
@@ -206,6 +210,7 @@ private:
         if (auto* a = v.getArray()) { juce::var first; for (auto& e : *a) if (e.getDynamicObject()) { first = e; break; } v = first; }
         if (v.getDynamicObject() == nullptr) return;
         le::preset::apply(proc_.apvts, v, true);
+        le::preset::setParam(proc_.apvts, le::param::kVoiceTrim, 0.0f);
         announce(v.getProperty("_name", f.getFileNameWithoutExtension()).toString(), {});
       });
   }

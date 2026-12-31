@@ -34,6 +34,15 @@
 #include "SuperSaw.h"
 #include "KsString.h"
 
+// The supersaw folds a negative (through-zero) frequency back to positive, as the
+// Electron does. Building with -DLE_SSAW_SIGNED lets the seven saws run backwards
+// instead. It is an A/B option waiting for a listening decision, not the default.
+#ifdef LE_SSAW_SIGNED
+#define LE_SSAW_FREQ(f) (f)
+#else
+#define LE_SSAW_FREQ(f) std::fabs(f)
+#endif
+
 namespace le {
 
 enum class SyncMode : int { Off = 0, Hard = 1, Soft = 2 };
@@ -220,7 +229,7 @@ public:
 
     const double dt   = std::max(std::fabs(cInc), 1e-9);
     const double cRaw = (carrier_ == CarrierMode::SuperSaw)
-                        ? ssaw_.process(std::fabs(cInst), ssDetune_, ssMix_)
+                        ? ssaw_.process(LE_SSAW_FREQ(cInst), ssDetune_, ssMix_)
                         : carrierSample(cPhase_, dt, morph);
     prevCar_ = cRaw;
 

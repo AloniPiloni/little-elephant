@@ -139,10 +139,14 @@ public:
     double out = gain_ * loopOut;
 
     if (dust > 0.0) {
+      // df is the chance of an impulse per sample AT 44.1 kHz (the Electron's rate).
+      // Keep the same impulses per second at any rate, and give each one the same
+      // area (amplitude × sample time), so DUST sounds the same at 1×, 4× or 16×.
+      // (It used to fire per sample at any rate: 12 dB quieter at 4× than at 1×.)
       const double df = 0.00005 + 0.99995 * dust * dust;
+      const double pr = 1.0 - std::pow(1.0 - df, kRefRate / sr_);
       const double u = rng_.uniform();
-      // impulses per second scale with the rate; keep their power as at 44.1 kHz
-      const double imp = u < df ? (u / df) * (8.0 - 6.0 * df) * 0.08 * std::sqrt(kRefRate / sr_) : 0.0;
+      const double imp = u < pr ? (u / pr) * (8.0 - 6.0 * df) * 0.08 * (sr_ / kRefRate) : 0.0;
       // exciter SVF, Q 1
       const double g = exG_, r = 1.0, h = 1.0 / (1.0 + r * g + g * g);
       const double hp = (imp - r * exBp_ - g * exBp_ - exLp_) * h;
