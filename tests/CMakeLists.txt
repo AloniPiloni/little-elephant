@@ -10,7 +10,8 @@ add_executable(le_tests
   test_halfband.cpp
   test_oscillator.cpp
   test_voice.cpp
-  test_modsources.cpp)
+  test_modsources.cpp
+  test_regressions.cpp)
 target_link_libraries(le_tests PRIVATE le_dsp Catch2::Catch2WithMain)
 target_compile_options(le_tests PRIVATE $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall -Wextra -O2>)
 

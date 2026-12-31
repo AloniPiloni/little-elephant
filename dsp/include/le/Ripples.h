@@ -28,7 +28,7 @@
 //   Levels: ±1.0 in == ±5 V (Eurorack). Unity passband gain on LP4.
 //
 // Integration: classic RK4 on the 4-state ODE at the oversampled rate, with
-// automatic substeps so ω·dt stays below 1.4 (RK4 is stable to 2.78) even
+// automatic substeps so ω·dt stays below 0.9 (see process()) even
 // when the voice runs at 1× and the cutoff is at 20 kHz.
 
 #include <array>
@@ -62,9 +62,13 @@ public:
     const double ff = (xin - ffLp_) * (1.0 / 301.0);
     const double driveV = xin * (33.0 / 100.0);           // input resistor network
 
-    // Substeps keep RK4 inside its stability region.
+    // Substeps keep RK4 inside its stability region. With resonance the four
+    // cells are coupled, and the fastest mode of the loop sits at about
+    // 2.3 ω off the real axis (K^(1/4) = 1.5 at full resonance), so the limit is
+    // ω·h <= 0.9, not the 2.78 of a single real pole. At 1.4 the filter rang at
+    // the Nyquist rate from RESONANCE 70 % with the cutoff near the top, at 1× and 2×.
     const double wdt = omega * dt_;
-    const int steps = wdt > 1.4 ? std::min(4, static_cast<int>(std::ceil(wdt / 1.4))) : 1;
+    const int steps = wdt > 0.9 ? std::min(4, static_cast<int>(std::ceil(wdt / 0.9))) : 1;
     const double h = dt_ / steps;
     for (int s = 0; s < steps; ++s) rk4(h, omega, iAbc, ff, driveV);
 

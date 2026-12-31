@@ -63,6 +63,9 @@ public:
   void release() {
     if (p_.mode != EnvMode::Adsr) return;
     if (stage_ == Stage::Idle) return;
+    // Set here, not only when the decay starts: a key let go during the attack
+    // (or the 2 ms retrigger fade) must still fall, at this note's release time.
+    releaseCoeff_ = onePoleCoeff(std::max(0.001, p_.releaseMs * 0.001) / 7.0, sr_);
     stage_ = Stage::Release; from_ = level_; t_ = 0.0;
   }
   bool active() const { return stage_ != Stage::Idle; }
@@ -98,7 +101,11 @@ public:
         }
         return level_;
       }
-      case Stage::Sustain: return level_;
+      case Stage::Sustain:
+        // CURVE 0 arrives within 0.1 % of the sustain level; finish the approach
+        // here so SUSTAIN 0 % really reaches silence instead of holding the remainder.
+        if (level_ != to_) { level_ += (to_ - level_) * decayCoeff_; if (std::fabs(level_ - to_) < 1e-7) level_ = to_; }
+        return level_;
       case Stage::Release: {
         level_ += (0.0001 - level_) * releaseCoeff_;
         if (level_ < 1.2e-4) { level_ = 0.0; stage_ = Stage::Idle; }
@@ -147,7 +154,7 @@ private:
     from_ = level_;
     decayDur_ = std::max(0.001, p_.timeMs * 0.001);
     if (p_.mode == EnvMode::Adsr) {
-      to_ = std::max(0.001, p_.sustain * peak_);
+      to_ = std::max(0.0, p_.sustain * peak_);     // SUSTAIN 0 % is silence, not -60 dB
       baseA_ = 4.0;
       decayCoeff_ = onePoleCoeff(decayDur_ / 4.0, sr_);
     } else {
